@@ -893,7 +893,7 @@ func Parse(meta map[string]bigquery.Value, testName string, testId string, rawCo
 		if reachedDest {
 			// This test reach dest in the middle, but then do weird things for unknown reason.
 			metrics.PTMoreHopsAfterDest.WithLabelValues(iataCode).Inc()
-			log.Printf("middle mess up test_id: " + fileName + " " + testName)
+			log.Print("middle mess up test_id: " + fileName + " " + testName)
 		}
 	} else {
 		lastValidHopLine = "ExpectedDestIP"

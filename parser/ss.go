@@ -156,7 +156,7 @@ func ParseOneLine(snapshot string, varNames []string) (map[string]string, error)
 	ssValue := make(map[string]string)
 	if value[0] != "C:" || len(value) != len(varNames)+1 {
 		log.Printf("corrupted content:")
-		log.Printf(snapshot)
+		log.Print(snapshot)
 		return ssValue, errors.New("corrupted content")
 	}
 

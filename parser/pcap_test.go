@@ -93,7 +93,7 @@ func TestPCAPParser_IsParsable(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			data, err := ioutil.ReadFile(path.Join(`testdata/PCAP/`, tt.testName))
 			if err != nil {
-				t.Fatalf(err.Error())
+				t.Fatal(err.Error())
 			}
 			p := &parser.PCAPParser{}
 			_, got := p.IsParsable(tt.testName, data)

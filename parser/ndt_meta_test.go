@@ -15,7 +15,7 @@ func TestMetaParser(t *testing.T) {
 	metaName := `20170509T13:45:13.590210000Z_eb.measurementlab.net:53000.meta`
 	metaData, err := ioutil.ReadFile(`testdata/web100/` + metaName)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	meta := parser.ProcessMetaFile("ndt", metaName, metaData)

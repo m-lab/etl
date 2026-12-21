@@ -74,14 +74,14 @@ func TestNDTParser(t *testing.T) {
 	s2cName := `20170509T13:45:13.590210000Z_eb.measurementlab.net:44160.s2c_snaplog`
 	s2cData, err := ioutil.ReadFile(`testdata/web100/` + s2cName)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	// Use a valid archive name.
 	meta := map[string]bigquery.Value{"filename": "gs://mlab-test-bucket/ndt/2017/06/13/20170613T000000Z-mlab3-vie01-ndt-0186.tgz"}
 	err = n.ParseAndInsert(meta, s2cName+".gz", s2cData)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 	if ins.RowsInBuffer() != 0 {
 		t.Fatalf("Data processed prematurely.")
@@ -90,23 +90,23 @@ func TestNDTParser(t *testing.T) {
 	metaName := `20170509T13:45:13.590210000Z_eb.measurementlab.net:53000.meta`
 	metaData, err := ioutil.ReadFile(`testdata/web100/` + metaName)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	err = n.ParseAndInsert(meta, metaName, metaData)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	c2sName := `20170509T13:45:13.590210000Z_eb.measurementlab.net:48716.c2s_snaplog`
 	c2sData, err := ioutil.ReadFile(`testdata/web100/` + c2sName)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	err = n.ParseAndInsert(meta, c2sName+".gz", c2sData)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	// Nothing should happen (with this parser) until new test group or Flush.
@@ -116,7 +116,7 @@ func TestNDTParser(t *testing.T) {
 
 	err = n.Flush()
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 	if ins.Accepted() != 2 {
 		t.Fatalf("Failed to insert snaplog data.")
@@ -146,7 +146,7 @@ func TestNDTParser(t *testing.T) {
 	}
 	if !compare(t, actualValues, expectedValues) {
 		t.Errorf("Missing expected values:")
-		t.Errorf(pretty.Sprint(expectedValues))
+		t.Error(pretty.Sprint(expectedValues))
 	}
 }
 
