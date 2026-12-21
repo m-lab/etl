@@ -130,7 +130,7 @@ func TestHopAnnotation2_IsParsable(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			data, err := ioutil.ReadFile(path.Join(`testdata/HopAnnotation2/`, tt.testName))
 			if err != nil {
-				t.Fatalf(err.Error())
+				t.Fatal(err.Error())
 			}
 			p := &parser.HopAnnotation2Parser{}
 			_, got := p.IsParsable(tt.testName, data)

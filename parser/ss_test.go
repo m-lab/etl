@@ -79,7 +79,7 @@ func TestSSInserter(t *testing.T) {
 	meta := map[string]bigquery.Value{"filename": taskFilename}
 	err = p.ParseAndInsert(meta, filename, rawData)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	err = p.Flush()

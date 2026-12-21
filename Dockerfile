@@ -1,6 +1,6 @@
 # Dockerfile to contain the generate_schema_docs CLI.
 
-FROM golang:1.20-alpine3.18 AS build
+FROM golang:1.25-alpine AS build
 RUN apk update
 RUN apk add --virtual build-dependencies build-base gcc wget git linux-headers
 # Build the command.

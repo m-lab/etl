@@ -54,11 +54,11 @@ func TestNDT5ResultParser_ParseAndInsert(t *testing.T) {
 
 			resultData, err := ioutil.ReadFile(`testdata/NDT5Result/` + tt.testName)
 			if err != nil {
-				t.Fatalf(err.Error())
+				t.Fatal(err.Error())
 			}
 			d, err := civil.ParseDate("2019-08-22")
 			if err != nil {
-				t.Fatalf(err.Error())
+				t.Fatal(err.Error())
 			}
 			meta := etl.Metadata{
 				ArchiveURL: "gs://mlab-test-bucket/ndt/ndt5/2019/08/22/ndt_ndt5_2019_08_22_20190822T194819.568936Z-ndt5-mlab1-lga0t-ndt.tgz",
@@ -167,7 +167,7 @@ func TestNDT5ResultParser_IsParsable(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			data, err := ioutil.ReadFile(`testdata/NDT5Result/` + tt.testName)
 			if err != nil {
-				t.Fatalf(err.Error())
+				t.Fatal(err.Error())
 			}
 			p := &parser.NDT5ResultParser{}
 			_, got := p.IsParsable(tt.testName, data)

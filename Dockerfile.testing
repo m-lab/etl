@@ -1,9 +1,9 @@
 FROM gcr.io/google.com/cloudsdktool/cloud-sdk:575.0.0
 
 # Fetch recent go version.
-ENV GOLANG_VERSION 1.20.7
+ENV GOLANG_VERSION 1.25.14
 ENV GOLANG_DOWNLOAD_URL https://golang.org/dl/go$GOLANG_VERSION.linux-amd64.tar.gz
-ENV GOLANG_DOWNLOAD_SHA256 f0a87f1bcae91c4b69f8dc2bc6d7e6bfcd7524fceec130af525058c0c17b1b44
+ENV GOLANG_DOWNLOAD_SHA256 a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712
 
 RUN curl -fsSL "$GOLANG_DOWNLOAD_URL" -o golang.tar.gz \
     && echo "$GOLANG_DOWNLOAD_SHA256  golang.tar.gz" | sha256sum -c - \

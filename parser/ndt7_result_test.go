@@ -21,7 +21,7 @@ func setupNDT7InMemoryParser(t *testing.T, testName string) (*schema.NDT7ResultR
 
 	resultData, err := ioutil.ReadFile(path.Join("testdata/NDT7Result/", testName))
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 	meta := etl.Metadata{
 		ArchiveURL: "gs://mlab-test-bucket/ndt/ndt7/2020/03/18/ndt_ndt7_2020_03_18_20200318T003853.425987Z-ndt7-mlab3-syd03-ndt.tgz",
@@ -194,7 +194,7 @@ func TestNDT7ResultParser_IsParsable(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			data, err := ioutil.ReadFile(`testdata/NDT7Result/` + tt.testName)
 			if err != nil {
-				t.Fatalf(err.Error())
+				t.Fatal(err.Error())
 			}
 			p := &parser.NDT7ResultParser{}
 			_, got := p.IsParsable(tt.testName, data)

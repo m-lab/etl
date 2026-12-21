@@ -241,7 +241,7 @@ func TestParseLegacyFormatData(t *testing.T) {
 	}
 	cachedTest, err := parser.Parse(nil, "testdata/PT/20160112T00:45:44Z_ALL27409.paris", "", rawData, "pt-daily", etl.DataPath{})
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 	if len(cachedTest.Hops) != 9 {
 		t.Fatalf("Do not process hops correctly.")
@@ -261,7 +261,7 @@ func TestParseJSONL(t *testing.T) {
 	filename := "testdata/PT/20190927T070859Z_ndt-qtfh8_1565996043_0000000000003B64.jsonl"
 	rawData, err := ioutil.ReadFile(filename)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 		return
 	}
 
@@ -269,7 +269,7 @@ func TestParseJSONL(t *testing.T) {
 	meta := map[string]bigquery.Value{"filename": url}
 	err = pt.ParseAndInsert(meta, filename, rawData)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	s := pt.GetStats()
@@ -298,7 +298,7 @@ func TestParse(t *testing.T) {
 	cachedTest, err := parser.Parse(nil, "testdata/PT/20170320T23:53:10Z-172.17.94.34-33456-74.125.224.100-33457.paris", "", rawData,
 		"pt-daily", dp)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 	if cachedTest.LogTime.Unix() != 1490053990 {
 		t.Fatalf("Do not process log time correctly.")
@@ -360,7 +360,7 @@ func TestParseAndInsert(t *testing.T) {
 	meta := map[string]bigquery.Value{"filename": url}
 	err = pt.ParseAndInsert(meta, "testdata/PT/20130524T00:04:44Z_ALL5729.paris", rawData)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	s := pt.GetStats()
@@ -444,7 +444,7 @@ func TestProcessLastTests(t *testing.T) {
 		meta := map[string]bigquery.Value{"filename": test.fileName, "parse_time": time.Now()}
 		err = pt.ParseAndInsert(meta, test.fileName, rawData)
 		if err != nil {
-			t.Fatalf(err.Error())
+			t.Fatal(err.Error())
 		}
 		if pt.NumBufferedTests() != test.expectedBufferedTest {
 			t.Fatalf("Data not buffered correctly")

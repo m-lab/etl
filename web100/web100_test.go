@@ -21,7 +21,7 @@ func TestHeaderParsing(t *testing.T) {
 	c2sName := `20170509T13:45:13.590210000Z_eb.measurementlab.net:48716.c2s_snaplog`
 	c2sData, err := ioutil.ReadFile(`testdata/web100/` + c2sName)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	slog, err := web100.NewSnapLog(c2sData)
@@ -81,7 +81,7 @@ func TestSnapshotContent(t *testing.T) {
 	c2sName := `20170509T13:45:13.590210000Z_eb.measurementlab.net:48716.c2s_snaplog`
 	c2sData, err := ioutil.ReadFile(`testdata/web100/` + c2sName)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 	slog, err := web100.NewSnapLog(c2sData)
 	if err != nil {
@@ -128,7 +128,7 @@ func TestSnapshotContent(t *testing.T) {
 func OneSnapshot(t *testing.T, name string, n int) {
 	data, err := ioutil.ReadFile(`testdata/web100/` + name)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 	slog, err := web100.NewSnapLog(data)
 	if err != nil {
@@ -204,14 +204,14 @@ func TestChangeIndices(t *testing.T) {
 	c2sName := `20170509T13:45:13.590210000Z_eb.measurementlab.net:48716.c2s_snaplog`
 	c2sData, err := ioutil.ReadFile(`testdata/web100/` + c2sName)
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 
 	slog, err := web100.NewSnapLog(c2sData)
 
 	x, err := slog.ChangeIndices("CongestionSignals")
 	if err != nil {
-		t.Fatalf(err.Error())
+		t.Fatal(err.Error())
 	}
 	log.Printf("count: %d\n", len(x))
 }
@@ -222,7 +222,7 @@ func BenchmarkChangeIndices(b *testing.B) {
 	s2cName := `20090601T22:19:19.325928000Z-75.133.69.98:60631.s2c_snaplog`
 	data, err := ioutil.ReadFile(`testdata/web100/` + s2cName)
 	if err != nil {
-		b.Fatalf(err.Error())
+		b.Fatal(err.Error())
 	}
 
 	slog, err := web100.NewSnapLog(data)
@@ -231,7 +231,7 @@ func BenchmarkChangeIndices(b *testing.B) {
 	for i := 0; i < b.N; i++ {
 		_, err := slog.ChangeIndices("SmoothedRTT")
 		if err != nil {
-			b.Fatalf(err.Error())
+			b.Fatal(err.Error())
 		}
 	}
 }
@@ -245,15 +245,15 @@ func BenchmarkSliceInt(b *testing.B) {
 	s2cName := `20090601T22:19:19.325928000Z-75.133.69.98:60631.s2c_snaplog`
 	data, err := ioutil.ReadFile(`testdata/web100/` + s2cName)
 	if err != nil {
-		b.Fatalf(err.Error())
+		b.Fatal(err.Error())
 	}
 	slog, err := web100.NewSnapLog(data)
 	if err != nil {
-		b.Fatalf(err.Error())
+		b.Fatal(err.Error())
 	}
 	indices, err := slog.ChangeIndices("SmoothedRTT")
 	if err != nil {
-		b.Fatalf(err.Error())
+		b.Fatal(err.Error())
 	}
 	log.Println(len(indices))
 
@@ -261,7 +261,7 @@ func BenchmarkSliceInt(b *testing.B) {
 	for i := 0; i < b.N; i++ {
 		slog.SliceIntField("SmoothedRTT", indices)
 		if err != nil {
-			b.Fatalf(err.Error())
+			b.Fatal(err.Error())
 		}
 	}
 }

@@ -96,7 +96,7 @@ func TestScamper1_IsParsable(t *testing.T) {
 		t.Run(tt.file, func(t *testing.T) {
 			data, err := ioutil.ReadFile(path.Join(`testdata/Scamper1/`, tt.file))
 			if err != nil {
-				t.Fatalf(err.Error())
+				t.Fatal(err.Error())
 			}
 			p := &parser.Scamper1Parser{}
 			_, got := p.IsParsable(tt.file, data)
